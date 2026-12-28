@@ -83,6 +83,10 @@ def install(destination=None, shortcuts=True):
                         ignore=shutil.ignore_patterns('__pycache__'))
         for name in ('app.py', 'installer.py'):
             shutil.copy2(source / name, target / name)
+        logo_src = source / 'assets' / 'logo.png'
+        if logo_src.is_file():
+            (target / 'assets').mkdir(parents=True, exist_ok=True)
+            shutil.copy2(logo_src, target / 'assets' / 'logo.png')
         python = Path(sys.executable)
         if sys.platform == 'win32' and python.with_name('pythonw.exe').exists():
             python = python.with_name('pythonw.exe')
@@ -129,10 +133,12 @@ def install(destination=None, shortcuts=True):
         shell_launcher(script, command); installed.append(str(script))
         desktop = Path.home() / '.local/share/applications/send-to-device.desktop'
         desktop.parent.mkdir(parents=True, exist_ok=True)
+        logo_dst = target / 'assets' / 'logo.png'
+        icon_value = str(logo_dst) if logo_dst.is_file() else 'folder-remote'
         desktop.write_text('[Desktop Entry]\nType=Application\nName=Send to Device\n'
                            'Comment=Send files to your devices with Tailscale\n'
                            'Exec=' + ' '.join(desktop_quote(c) for c in command) + ' %F\n'
-                           'Icon=folder-remote\nTerminal=false\nCategories=Network;FileTransfer;\n', encoding='utf-8')
+                           f'Icon={icon_value}\nTerminal=false\nCategories=Network;FileTransfer;\n', encoding='utf-8')
         installed.append(str(desktop))
     (target / 'install-manifest.json').write_text(json.dumps(dict(shortcuts=installed, command=command)), encoding='utf-8')
     return target
