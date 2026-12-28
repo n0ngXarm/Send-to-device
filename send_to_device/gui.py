@@ -266,6 +266,10 @@ class App:
         btn_clear.pack(side='left', padx=3)
         self.edit_buttons.append(btn_clear)
 
+        btn_open_folder = ttk.Button(toolbar, text='เปิดตำแหน่งไฟล์', command=self.open_file_location)
+        btn_open_folder.pack(side='left', padx=3)
+        self.edit_buttons.append(btn_open_folder)
+
         list_frame = ttk.Frame(files_card, style='Card.TFrame')
         list_frame.pack(fill='x')
         self.file_list = tk.Listbox(
@@ -415,6 +419,23 @@ class App:
     def clear_files(self):
         self.paths.clear()
         self.render_files()
+
+    def open_file_location(self):
+        selected = self.file_list.curselection()
+        if len(selected) != 1:
+            messagebox.showinfo(TITLE, 'เลือกรายการเดียวเพื่อเปิดตำแหน่งไฟล์', parent=self.root)
+            return
+        folder = self.paths[selected[0]].absolute().parent
+        try:
+            if not folder.is_dir():
+                raise FileNotFoundError(str(folder))
+            if sys.platform == 'win32':
+                os.startfile(str(folder))
+            else:
+                opener = 'open' if sys.platform == 'darwin' else 'xdg-open'
+                subprocess.Popen([opener, str(folder)])
+        except OSError as error:
+            messagebox.showerror(TITLE, f'เปิดโฟลเดอร์ไม่ได้\n{error}', parent=self.root)
 
     def remove_files(self):
         for index in reversed(self.file_list.curselection()):
@@ -602,6 +623,15 @@ class App:
 def main(paths=()):
     if os.name != 'nt':
         os.umask(0o077)
+    if sys.platform.startswith('linux'):
+        try:
+            from . import gnome
+            if not hasattr(gnome.Adw, 'AlertDialog'):
+                raise ImportError('Adw.AlertDialog requires libadwaita 1.5+')
+        except (ImportError, ValueError, AttributeError):
+            pass
+        else:
+            return gnome.run(paths)
     root = tk.Tk()
     App(root, paths)
     root.mainloop()

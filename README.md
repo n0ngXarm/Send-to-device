@@ -18,6 +18,7 @@
 - ทำงานเบื้องหลัง หน้าต่างไม่ค้างระหว่างอ่านรายชื่อหรือส่งไฟล์
 - หยุดส่งได้ ลองใหม่เฉพาะไฟล์ที่ล้มเหลว และจำปลายทางล่าสุด
 - ประวัติการส่ง พร้อม IP และตั้งเวลา 5–240 นาทีต่อไฟล์
+- บน Linux GNOME ใช้หน้าต่าง **Native GTK4 / Libadwaita** อัตโนมัติ (มี fallback เป็น Tk สำหรับระบบอื่น) พร้อมถอดรหัส Nautilus URI รองรับชื่อไฟล์ที่มี `%` และขึ้นบรรทัดใหม่
 
 ## ดาวน์โหลดพร้อมติดตั้ง
 
@@ -110,6 +111,15 @@ python3 -m PyInstaller --clean --windowed --onedir --name SendToDevice app.py
 ```
 
 GitHub Actions ทดสอบและ build แบบ native บน Linux, Windows, macOS ARM/Intel ทุก push บน main เมื่อ push tag `v*` จะสร้าง release ZIP หลังทุก platform ผ่านแล้ว ไม่มีการส่งไฟล์จริงระหว่าง CI
+
+## ชุดโปรแกรมออฟไลน์ฟรีจาก n0ngXarm (Desktop Suite)
+
+| โปรแกรม | ความสามารถหลัก | แพลตฟอร์ม |
+| --- | --- | --- |
+| **[FILE-to-file](https://github.com/n0ngXarm/FILE-to-file)** | แปลงไฟล์รูปภาพ, PDF, เอกสาร Office, วิดีโอ, เสียง และ GIF ออฟไลน์ 100% | Linux · Windows |
+| **[GETEdit](https://github.com/n0ngXarm/GETEdit)** | จัดหน้า PDF, แก้ไข/พิมพ์ข้อความทับ และรวมเอกสารหลายรูปแบบ | Linux · Windows |
+| **[Allzip](https://github.com/n0ngXarm/Allzip)** | บีบอัดไฟล์และโฟลเดอร์เป็น ZIP เต็มสปีดทุกคอร์ใน 1 คลิก | Linux · Windows |
+| **[Send-to-device](https://github.com/n0ngXarm/Send-to-device)** | ส่งไฟล์และโฟลเดอร์ระหว่างอุปกรณ์ของคุณผ่าน Tailscale Taildrop | Linux · Windows · macOS |
 
 ## สนับสนุนผู้พัฒนา / Support & Donation
 

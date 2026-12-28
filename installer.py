@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from send_to_device import runtime
+from send_to_device import __version__, runtime
 
 NAME = 'Send to Device'
 
@@ -113,7 +113,7 @@ def install(destination=None, shortcuts=True):
             with (bundle / 'Contents/Info.plist').open('wb') as stream:
                 plistlib.dump(dict(CFBundleName=NAME, CFBundleDisplayName=NAME,
                     CFBundleIdentifier='io.github.n0ngxarm.sendtodevice', CFBundleExecutable='SendToDevice',
-                    CFBundlePackageType='APPL', CFBundleShortVersionString='1.0.0', NSHighResolutionCapable=True), stream)
+                    CFBundlePackageType='APPL', CFBundleShortVersionString=__version__, NSHighResolutionCapable=True), stream)
         installed.append(str(bundle))
     elif shortcuts:
         launcher = Path.home() / '.local/bin/send-to-device'
