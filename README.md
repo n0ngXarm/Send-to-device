@@ -6,9 +6,17 @@
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-orange.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tailscale-Taildrop-informational.svg" alt="Tailscale Taildrop">
+  <a href="https://github.com/n0ngXarm/Send-to-device/actions/workflows/windows-installer.yml"><img src="https://github.com/n0ngXarm/Send-to-device/actions/workflows/windows-installer.yml/badge.svg" alt="Windows Installer CI"></a>
   <a href="https://ko-fi.com/n0ngXarm"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=flat&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://buymeacoffee.com/n0ngXarm"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/n0ngXarm/Send-to-device/releases/download/v1.1.0/SendToDevice-1.1.0-windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%201.1.0%20Setup.exe-107973?style=for-the-badge" alt="Download Windows Setup.exe"></a>
+  <a href="https://github.com/n0ngXarm/Send-to-device/releases/latest"><img src="https://img.shields.io/badge/Releases-Latest%20v1.1.0-205b97?style=for-the-badge" alt="Latest Release"></a>
+</p>
+
+<p align="center"><b>ใช้ฟรี 100%</b> · Linux ใช้หน้าต่าง Native GNOME GTK4/Libadwaita · Windows มี Setup.exe + เมนู Send To</p>
 
 แอปส่งไฟล์ระหว่าง **เครื่องของคุณเอง** ผ่าน Tailscale Taildrop รองรับ Linux, Windows และ macOS
 
@@ -22,12 +30,12 @@
 
 ## ดาวน์โหลดพร้อมติดตั้ง
 
-Windows ใช้ Setup.exe รุ่น 1.0.1 ส่วน Linux/macOS ใช้ ZIP รุ่น 1.0.0 ที่เผยแพร่ไว้ก่อนหน้า โดยแตก ZIP ก่อนติดตั้ง:
+Windows ใช้ Setup.exe รุ่น 1.1.0 ส่วน Linux/macOS ใช้ ZIP รุ่น 1.0.0 ที่เผยแพร่ไว้ก่อนหน้า (หรือติดตั้งจาก source รุ่น 1.1.0 เพื่อใช้หน้าต่าง Native GNOME GTK4/Libadwaita) โดยแตก ZIP ก่อนติดตั้ง:
 
 | ระบบ | ไฟล์ | วิธีติดตั้ง |
 |---|---|---|
 | Linux x64 | [Send-to-device-linux-x64.zip](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.0.0/Send-to-device-linux-x64.zip) | `sh install-linux.sh` |
-| Windows x64 | [Setup.exe 1.0.1](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.0.1/SendToDevice-1.0.1-windows-x64-setup.exe) | เปิด Setup.exe |
+| Windows x64 | [Setup.exe 1.1.0](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.1.0/SendToDevice-1.1.0-windows-x64-setup.exe) | เปิด Setup.exe |
 | macOS Apple Silicon | [Send-to-device-macos-arm64.zip](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.0.0/Send-to-device-macos-arm64.zip) | เปิด `install-macos.command` |
 | macOS Intel | [Send-to-device-macos-x64.zip](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.0.0/Send-to-device-macos-x64.zip) | เปิด `install-macos.command` |
 
@@ -162,7 +170,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Windows 10/11 x64
 
-[ดาวน์โหลด Send-to-device 1.0.1 Setup.exe](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.0.1/SendToDevice-1.0.1-windows-x64-setup.exe) · [ผลและไฟล์ตรวจสอบ](https://github.com/n0ngXarm/Send-to-device/releases/tag/v1.0.1)
+[ดาวน์โหลด Send-to-device 1.1.0 Setup.exe](https://github.com/n0ngXarm/Send-to-device/releases/download/v1.1.0/SendToDevice-1.1.0-windows-x64-setup.exe) · [ผลและไฟล์ตรวจสอบ](https://github.com/n0ngXarm/Send-to-device/releases/tag/v1.1.0)
 
 เปิด Setup.exe แล้วทำตามขั้นตอน ติดตั้งเฉพาะบัญชีผู้ใช้ มีทางลัด Start Menu และถอนติดตั้งผ่าน Settings → Apps ได้ ไม่ต้องลง Python หรือ Node.js เอง
 

@@ -1,7 +1,7 @@
 [Setup]
 AppId=n0ngXarm.SendToDevice
 AppName=Send-to-device
-AppVersion=1.0.1
+AppVersion=1.1.0
 AppPublisher=n0ngXarm
 AppPublisherURL=https://github.com/n0ngXarm/Send-to-device
 DefaultDirName={localappdata}\Programs\SendToDevice
@@ -12,7 +12,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 DisableProgramGroupPage=yes
 OutputDir=..\dist\installer
-OutputBaseFilename=SendToDevice-1.0.1-windows-x64-setup
+OutputBaseFilename=SendToDevice-1.1.0-windows-x64-setup
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\SendToDevice.exe
 LicenseFile=..\LICENSE
